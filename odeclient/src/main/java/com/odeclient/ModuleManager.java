@@ -11,11 +11,13 @@ import java.util.List;
 public final class ModuleManager {
     public static final List<Module> modules = new ArrayList<>();
     public static BaseFinder baseFinder;
+    public static SpawnerDetection spawnerDetection;
 
     private ModuleManager() {}
 
     public static void init() {
         baseFinder = new BaseFinder();
+        spawnerDetection = new SpawnerDetection();
 
         modules.add(new Watermark());
         modules.add(new InfoHud());
@@ -23,13 +25,21 @@ public final class ModuleManager {
         modules.add(new StaffList());
         modules.add(new Keystrokes());
         modules.add(new ArmorHud());
+        modules.add(new SpeedHud());
+        modules.add(new DirectionHud());
+        modules.add(new ItemCounter());
         modules.add(new ModuleList());
         modules.add(new Fullbright());
+        modules.add(new ToggleSprint());
+        modules.add(new Freelook());
+        modules.add(new Breadcrumbs());
         modules.add(baseFinder);
+        modules.add(spawnerDetection);
 
         // defaults (a saved config overrides these)
-        get("Watermark").setEnabled(true);
-        get("Info HUD").setEnabled(true);
+        for (String n : new String[]{"Watermark", "Info HUD", "Speed HUD", "Direction HUD", "Armor HUD", "Module List"}) {
+            get(n).setEnabled(true);
+        }
     }
 
     public static Module get(String name) {

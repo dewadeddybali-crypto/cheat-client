@@ -7,13 +7,17 @@ BUILD A JAR - pick ONE
      "OdeClient-jar" artifact and unzip it.
   The mod is build/libs/odeclient-1.0.0.jar
 
-INSTALL
+INSTALL (copy and paste)
+  The logo is built into the jar and shows automatically on the main menu, the HUD and the mod list.
   1. Install Fabric Loader for 1.21.11 (launch the Fabric profile once).
   2. Put odeclient-1.0.0.jar AND Fabric API (1.21.11) in the mods folder.
   3. Join a world, press Right Shift (no other screen open).
 
 MODULES
-  HUD:    Watermark, Info HUD, Spotify HUD (Windows), Staff List, Keystrokes, Armor HUD, Module List
+  HUD:    Watermark, Info HUD, Speed HUD, Direction HUD, Item Counter, Spotify HUD (Windows),
+          Staff List, Keystrokes, Armor HUD, Module List
+  Movement: Auto Sprint
+  On first launch these are ON automatically: Watermark, Info HUD, Speed HUD, Direction HUD, Armor HUD, Module List
   Render: Fullbright
   World:  Base Finder
   Settings are saved to config/odeclient.json

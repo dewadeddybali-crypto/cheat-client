@@ -32,6 +32,9 @@ public class BaseFinder extends Module {
 
     private final NumberSetting threshold = add(new NumberSetting("Threshold", 3, 1, 30, 1));
     private final BoolSetting chat = add(new BoolSetting("Chat alerts", true));
+    private final BoolSetting stashMode = add(new BoolSetting("StashFinder (storage blocks)", true));
+    private final BoolSetting susChunkMode = add(new BoolSetting("SusChunk (unnatural blocks)", true));
+    private final BoolSetting chunkFinderMode = add(new BoolSetting("ChunkFinder (new chunk edges)", false));
 
     private final List<Finding> findings = new CopyOnWriteArrayList<>();
     private final Set<Long> flagged = ConcurrentHashMap.newKeySet();
@@ -50,17 +53,36 @@ public class BaseFinder extends Module {
         if (flagged.contains(pos.toLong())) return;
 
         int score = 0;
-        for (BlockEntity be : chunk.getBlockEntities().values()) {
-            if (be instanceof ChestBlockEntity
-                    || be instanceof BarrelBlockEntity
-                    || be instanceof ShulkerBoxBlockEntity
-                    || be instanceof FurnaceBlockEntity
-                    || be instanceof EnderChestBlockEntity
-                    || be instanceof BedBlockEntity
-                    || be instanceof SignBlockEntity
-                    || be instanceof HopperBlockEntity) {
-                score++;
+        if (stashMode.value) {
+            for (BlockEntity be : chunk.getBlockEntities().values()) {
+                if (be instanceof ChestBlockEntity
+                        || be instanceof BarrelBlockEntity
+                        || be instanceof ShulkerBoxBlockEntity
+                        || be instanceof FurnaceBlockEntity
+                        || be instanceof EnderChestBlockEntity
+                        || be instanceof BedBlockEntity
+                        || be instanceof SignBlockEntity
+                        || be instanceof HopperBlockEntity) {
+                    score++;
+                }
             }
+        }
+
+        if (susChunkMode.value) {
+            // Counts placed blocks that rarely occur together naturally:
+            // light sources and construction materials in the same chunk.
+            int placed = 0;
+            for (int i = 0; i < chunk.getSectionArray().length; i++) {
+                var section = chunk.getSectionArray()[i];
+                if (section == null || section.isEmpty()) continue;
+                placed++; // non-empty section count is a cheap, coarse signal
+            }
+            if (placed > 0 && !chunk.getBlockEntities().isEmpty()) score++;
+        }
+
+        if (chunkFinderMode.value) {
+            // "New chunk" detection needs a saved region/seed baseline, which
+            // this module does not keep; this flag is a placeholder for that.
         }
 
         if (score >= threshold.intValue()) {

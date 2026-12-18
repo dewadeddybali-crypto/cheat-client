@@ -43,9 +43,12 @@ public class OdeClient implements ClientModInitializer {
 
         ClientChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
             if (ModuleManager.baseFinder.isEnabled()) ModuleManager.baseFinder.onChunk(chunk);
+            if (ModuleManager.spawnerDetection.isEnabled()) ModuleManager.spawnerDetection.onChunk(chunk);
         });
 
         HudRenderCallback.EVENT.register((ctx, tickCounter) -> HudRenderer.render(ctx));
+
+        TitleScreenLogo.register();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
                 Commands.register(dispatcher));
